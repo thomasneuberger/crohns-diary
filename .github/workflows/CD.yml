@@ -22,7 +22,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10.0.x
+        dotnet-version: 11.0.x
     - name: Install WASM tools
       run: dotnet workload install wasm-tools
 
@@ -65,10 +65,10 @@ jobs:
     - name: Build
       run: dotnet build -c Release --no-restore
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test -c Release --no-build --verbosity normal
 
     - name: Publish App
-      run: dotnet publish ./CrohnsDiary.App/CrohnsDiary.App.csproj --no-build -o ./CrohnsDiary.App/publish
+      run: dotnet publish ./CrohnsDiary.App/CrohnsDiary.App.csproj -c Release --no-build -o ./CrohnsDiary.App/publish
     - name: Publish App artifact
       uses: actions/upload-artifact@v7
       with:
