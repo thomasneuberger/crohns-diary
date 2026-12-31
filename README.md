@@ -4,6 +4,8 @@ A Blazor WebAssembly app for tracking Crohn's disease symptoms.
 
 ## Local development
 
+Install the .NET 11 SDK before running the following commands.
+
 ```bash
 dotnet restore
 dotnet build --no-restore
